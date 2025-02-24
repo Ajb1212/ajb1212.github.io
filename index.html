@@ -1,1 +1,225 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Javad Salehi - Backend Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #39FF14;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Roboto', sans-serif;
+            color: var(--neon-green);
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-bottom: 2px solid var(--neon-green);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-green);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+            border-left: 2px solid var(--neon-green);
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--neon-green);
+            border-radius: 50%;
+        }
+
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                z-index: 1000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu" id="menuBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Header Section -->
+    <header class="header">
+        <h1>Mohammad Javad Salehi</h1>
+        <h2>Backend Developer & AI Enthusiast</h2>
+        <p class="summary">Turning complex problems into elegant solutions through code</p>
+    </header>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <h2>Technical Arsenal</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Core Stack</h3>
+                <p>.NET Core, Docker, SQL Server, Flask</p>
+            </div>
+            <div class="skill-card">
+                <h3>AI/ML</h3>
+                <p>Model Development, Data Analysis, TensorFlow</p>
+            </div>
+            <div class="skill-card">
+                <h3>DevOps</h3>
+                <p>Docker Swarm, Nginx, ELK Stack, CI/CD</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="experience-section">
+        <h2>Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Senior Web Developer @ Chargoon</h3>
+                <p>2021 - Present</p>
+                <ul>
+                    <li>Designed AI-powered user behavior analytics system</li>
+                    <li>Led .NET Framework to .NET Core migration</li>
+                </ul>
+            </div>
+            <!-- Add other timeline items -->
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <h2>Key Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Workflow Engine</h3>
+                    <p>From-scratch design of distributed workflow system</p>
+                    <div class="tech-stack">
+                        <span>.NET Core</span>
+                        <span>Docker</span>
+                        <span>MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Add other project cards -->
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        menuBtn.addEventListener('click', () => {
+            const nav = document.querySelector('.nav-links');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Email Copy Function
+        document.getElementById('email').addEventListener('click', (e) => {
+            e.preventDefault();
+            navigator.clipboard.writeText('mohammadjavadsalehi1375@gmail.com');
+            alert('Email copied to clipboard!');
+        });
+    </script>
+</body>
+</html>
