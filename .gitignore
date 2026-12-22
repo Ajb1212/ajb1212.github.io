@@ -1,0 +1,7 @@
+# Private source material, never publish
+*.docx
+*.doc
+
+# OS / editor
+.DS_Store
+.vscode/
